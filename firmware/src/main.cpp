@@ -10,6 +10,7 @@
 
 #include "controller.h"
 #include "command.h"
+#include "ultrasonic.h"
 
 // =====================================================
 // SETUP
@@ -61,6 +62,9 @@ void setup() {
     // ---------------------------------------------
 
     mpu6050Init();
+
+    // HC-SR05 monitor and safety interlock (runs from the non-blocking loop).
+    ultrasonicInit();
 
     // ---------------------------------------------
     // 6. FREERTOS TASKS
@@ -115,6 +119,9 @@ void loop() {
 
     // Receive UART commands
     commandHandle();
+
+    // Sample ultrasonic data and enforce the latched emergency stop.
+    ultrasonicService();
 
     // Motion completion + telemetry
     motionService();

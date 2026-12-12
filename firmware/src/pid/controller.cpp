@@ -10,6 +10,7 @@
 #include "motor.h"
 #include "encoder.h"
 #include "command.h"
+#include "ultrasonic.h"
 
 // =====================================================
 // UTILITY
@@ -115,6 +116,11 @@ void motionStop() {
     g_amr.pwm_right = 0;
 }
 
+void motionEmergencyStop() {
+    motionStop();
+    Serial.println("[SAFETY] Emergency stop latched");
+}
+
 // =====================================================
 // START DISTANCE MOVEMENT
 // =====================================================
@@ -123,6 +129,11 @@ void motionStartGo(
     float distance_cm,
     float max_speed
 ) {
+
+    if (!ultrasonicCanStartMotion()) {
+        Serial.println("[SAFETY] GO rejected: ultrasonic interlock is active");
+        return;
+    }
 
     motionStop();
 
@@ -164,6 +175,11 @@ void motionStartTurn(
     float wheel_speed
 ) {
 
+    if (!ultrasonicCanStartMotion()) {
+        Serial.println("[SAFETY] TURN rejected: ultrasonic interlock is active");
+        return;
+    }
+
     motionStop();
 
     ControlParams &p = g_amr.params;
@@ -202,6 +218,11 @@ void motionSetVelocity(
     float right_cms
 ) {
 
+    if (!ultrasonicCanStartMotion()) {
+        Serial.println("[SAFETY] Velocity command rejected: ultrasonic interlock is active");
+        return;
+    }
+
     float limit = g_amr.params.vmax_cms;
 
     g_amr.vel_left = constrain(left_cms, -limit, limit);
@@ -221,6 +242,12 @@ void motionSetVelocity(
 // =====================================================
 
 void controlStep() {
+
+    // Safety interlock has priority over every motion mode.
+    if (!ultrasonicCanStartMotion()) {
+        if (g_amr.mode != MotionMode::IDLE) motionStop();
+        return;
+    }
 
     ControlParams &p = g_amr.params;
 

@@ -3,6 +3,7 @@
 
 #include "motor.h"
 #include "amr_config.h"
+#include "ultrasonic.h"
 
 // =====================================================
 // PWM INITIALIZATION
@@ -40,6 +41,12 @@ static void pwmWrite(int channel, int duty) {
 // =====================================================
 
 void motorSet(int left_pwm, int right_pwm) {
+
+    // Keep the obstacle interlock at the final actuator boundary too.
+    if (!ultrasonicCanStartMotion()) {
+        left_pwm = 0;
+        right_pwm = 0;
+    }
 
     left_pwm = constrain(left_pwm, -PWM_MAX, PWM_MAX);
     right_pwm = constrain(right_pwm, -PWM_MAX, PWM_MAX);

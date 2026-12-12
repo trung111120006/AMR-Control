@@ -121,3 +121,15 @@ constexpr uint32_t TELEMETRY_PERIOD_MS = 100;
 
 // Teleop velocity commands must be refreshed inside this window.
 constexpr uint32_t VELOCITY_TIMEOUT_MS = 300;
+
+// Keyboard teleoperation speed (wheel velocity, cm/s).
+constexpr float KEYBOARD_SPEED_CMS = 20.0f;
+
+// HC-SR05 wiring must be set to the actual board pins before operation.
+// Keep both disabled until the user confirms the wiring.
+#define ULTRASONIC_TRIG_PIN -1
+#define ULTRASONIC_ECHO_PIN -1
+constexpr float ULTRASONIC_STOP_CM = 20.0f;
+constexpr float ULTRASONIC_WARNING_CM = 30.0f;
+constexpr uint32_t ULTRASONIC_SAMPLE_PERIOD_MS = 70;
+constexpr uint32_t ULTRASONIC_TIMEOUT_MS = 250;

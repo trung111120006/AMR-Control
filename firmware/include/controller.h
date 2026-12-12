@@ -32,3 +32,5 @@ void motionSetVelocity(
 );
 
 void motionService();
+
+void motionEmergencyStop();
