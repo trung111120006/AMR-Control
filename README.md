@@ -1,25 +1,32 @@
-This is my command: 
-========== AMR COMMANDS ==========
+# AMR Commands
 
-g <cm> <cm/s>       : Move distance
-t <deg> <cm/s>      : Rotate
-o <pwm%>            : Open-loop motor
-k <kp> <ki> <ksync> : Change PID
-b <cm>              : Wheel distance
-y                   : Read yaw
-x                   : Stop
-r                   : Reset distance/yaw
-h                   : Help
+### Basic Commands
 
-NEW FEATURES:
-c                   : Enable/Disable keyboard control
-s                   : Show/Hide ultrasonic sensor data
+| Command | Description |
+|:---|:---|
+| `g <cm> <cm/s>` | Move distance |
+| `t <deg> <cm/s>` | Rotate |
+| `o <pwm%>` | Open-loop motor control |
+| `k <kp> <ki> <ksync>` | Change PID parameters |
+| `b <cm>` | Set wheel distance |
+| `y` | Read yaw |
+| `x` | Stop |
+| `r` | Reset distance / yaw |
+| `h` | Show help |
 
-Keyboard Control:
-↑                   : Forward
-↓                   : Backward
-←                   : Turn Left
-→                   : Turn Right
-Space               : Stop
+### Additional Features
 
-================================
+| Command | Description |
+|:---|:---|
+| `c` | Enable / Disable keyboard control |
+| `s` | Show / Hide ultrasonic sensor data |
+
+### Keyboard Control
+
+| Key | Action |
+|:---:|:---|
+| `↑` | Forward |
+| `↓` | Backward |
+| `←` | Turn Left |
+| `→` | Turn Right |
+| `Space` | Stop |
