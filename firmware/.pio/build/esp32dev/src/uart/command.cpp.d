@@ -134,4 +134,5 @@
  include/command.h include/amr_state.h \
  /home/trung/.platformio/packages/framework-arduinoespressif32@3.20014.231204/tools/sdk/esp32/include/driver/include/driver/pcnt.h \
  /home/trung/.platformio/packages/framework-arduinoespressif32@3.20014.231204/tools/sdk/esp32/include/hal/include/hal/pcnt_types.h \
- include/amr_config.h include/controller.h include/motor.h
+ include/amr_config.h include/controller.h include/motor.h \
+ include/ultrasonic.h

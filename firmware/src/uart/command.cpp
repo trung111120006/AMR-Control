@@ -199,10 +199,22 @@ void commandHandle() {
                 keyboard_was_motion_permitted = false;
                 motionStop();
                 Serial.println("\r\n[KEYBOARD] Disabled; robot stopped");
-            } else if (ch == ' ') {
+            } else if (ch == 's' || ch == 'S') {
+                sensor_display_enabled = !sensor_display_enabled;
+                commandSetSensorDisplay(sensor_display_enabled);
+                Serial.printf("\r\n[ULTRASONIC] Display %s (1 Hz)\n",
+                    sensor_display_enabled ? "ON" : "OFF");
+            } else if (ch == ' ' || ch == 'x' || ch == 'X') {
                 motionStop();
-                Serial.println("\r\n[KEYBOARD] STOP");
+                Serial.println("\r\n[STOP] Motor stopped");
             }
+            continue;
+        }
+
+        // Stop immediately on a single x key, without waiting for Enter.
+        if (rx_index == 0 && !discard_until_eol && (ch == 'x' || ch == 'X')) {
+            motionStop();
+            Serial.println("\r\n[STOP] Motor stopped");
             continue;
         }
 
@@ -211,13 +223,14 @@ void commandHandle() {
             keyboard_safety_rearm_required = false;
             keyboard_was_motion_permitted = false;
             motionStop();
-            Serial.println("\r\n[KEYBOARD] Enabled (arrows move, Space stops, c exits)");
+            Serial.println("\r\n[KEYBOARD] Enabled (arrows move, Space/x stop, c exits)");
             continue;
         }
-        if (rx_index == 0 && !discard_until_eol && ch == 's') {
+        if (rx_index == 0 && !discard_until_eol && (ch == 's' || ch == 'S')) {
             sensor_display_enabled = !sensor_display_enabled;
             commandSetSensorDisplay(sensor_display_enabled);
-            Serial.printf("\r\n[ULTRASONIC] Display %s\n", sensor_display_enabled ? "ON" : "OFF");
+            Serial.printf("\r\n[ULTRASONIC] Display %s (1 Hz)\n",
+                sensor_display_enabled ? "ON" : "OFF");
             continue;
         }
         processTextByte(ch);
@@ -226,4 +239,7 @@ void commandHandle() {
 }
 
 bool commandSensorDisplayEnabled() { return sensor_display_enabled; }
-void commandSetSensorDisplay(bool enabled) { sensor_display_enabled = enabled; }
+void commandSetSensorDisplay(bool enabled) {
+    sensor_display_enabled = enabled;
+    ultrasonicSetDisplay(enabled);
+}

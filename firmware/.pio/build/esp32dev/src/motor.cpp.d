@@ -131,4 +131,4 @@
  /home/trung/.platformio/packages/framework-arduinoespressif32@3.20014.231204/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32/spiram.h \
  /home/trung/.platformio/packages/framework-arduinoespressif32@3.20014.231204/cores/esp32/io_pin_remap.h \
  /home/trung/.platformio/packages/framework-arduinoespressif32@3.20014.231204/cores/esp32/Arduino.h \
- include/motor.h include/amr_config.h
+ include/motor.h include/amr_config.h include/ultrasonic.h

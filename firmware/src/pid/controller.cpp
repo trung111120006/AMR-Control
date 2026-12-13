@@ -662,16 +662,4 @@ void motionService() {
         );
     }
 
-    Serial.printf(
-        "[TEL] %s %.2f %.2f %.2f %.2f %ld %ld %d %d\n",
-        motionModeName(),
-        g_amr.yaw_deg,
-        g_amr.gz_dps,
-        g_amr.left.speed,
-        g_amr.right.speed,
-        g_amr.left.total,
-        g_amr.right.total,
-        g_amr.pwm_left,
-        g_amr.pwm_right
-    );
 }
